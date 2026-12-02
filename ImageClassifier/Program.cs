@@ -3,14 +3,13 @@ namespace ImageClassifier;
 static class Program
 {
     /// <summary>
-    ///  The main entry point for the application.
+    /// Uygulamanın başlangıç noktası.
     /// </summary>
     [STAThread]
     static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
+        // Windows Forms görünüm ve ekran ölçekleme ayarlarını hazırlar.
         ApplicationConfiguration.Initialize();
         Application.Run(new Form1());
-    }    
+    }
 }
