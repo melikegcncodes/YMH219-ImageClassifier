@@ -4,11 +4,11 @@ YMH219 dersi için geliştirilen **Gündüz / Gece görüntü sınıflandırma**
 
 ## Mevcut aşama
 
-**Aşama 1 — Başlangıç projesi ve geliştirme planı (2 Aralık 2026).**
+**Aşama 2 — Gündüz / Gece veri seti hazırlandı (5 Aralık 2026).**
 
-Bu sürüm başlangıç Windows Forms penceresini içerir. Veri seti, ML.NET eğitimi ve tahmin işlevleri sonraki aşamalarda eklenecektir. Çalıştırıldığında “Melike’nin Işık Atölyesi” başlıklı boş form gösterilmesi beklenir.
+Bu sürüm başlangıç Windows Forms penceresini ve etiketli fotoğraf veri setini içerir. ML.NET eğitimi ve tahmin işlevleri sonraki aşamalarda eklenecektir. Çalıştırıldığında “Melike’nin Işık Atölyesi” başlıklı boş form gösterilmesi beklenir.
 
-**Derleme kontrolü:** 2 Aralık 2026’da Windows üzerinde .NET 11 SDK ile Debug yapılandırmasında derlendi: **0 hata, 0 uyarı**. Pencerenin Visual Studio’dan açılış kontrolü öğrenciyle birlikte yapılacaktır.
+**Derleme kontrolü:** 2 Aralık 2026’da Windows üzerinde .NET 11 SDK ile Debug yapılandırmasında derlendi: **0 hata, 0 uyarı**. Başlangıç penceresinin Visual Studio’dan açılması 5 Aralık 2026’da öğrenci tarafından paylaşılan ekran görüntüsüyle doğrulandı.
 
 ## Teknolojiler
 
@@ -55,13 +55,13 @@ Her aşama kendi gerçek değişiklikleri ve doğrulama sonucu ile commitlenecek
 
 ## Veri seti ve eğitim notları
 
-Kategoriler **Gündüz** ve **Gece** olarak seçilmiştir. Veri setinin kaynağı, kullanım izni, kategori başına görüntü sayısı, eğitim/test ayrımı ve CPU/GPU bilgisi ilgili çalışmalar tamamlandıkça eklenecektir. Aynı sahnenin çok benzer görüntüleri eğitim ve test taraflarına dağıtılmayacaktır.
+Kategoriler **Gündüz** ve **Gece** olarak seçilmiştir. Wikimedia Commons dosya metadatasında CC0 olarak işaretlenmiş **60 fotoğraf** eklendi: her kategori için **20 eğitim + 10 ayrılmış test** görüntüsü. Fotoğraflar dört `Dataset/Train` ve `Dataset/Test` alt klasörüne yerleştirildi. Kaynaklar, lisanslar, etiketleme ve kontrol ayrıntıları [veri seti açıklamasında](Dataset/README.md), dosya bazında kayıtlar [kaynaklar.json](Dataset/kaynaklar.json) içinde bulunur. Model henüz eğitilmedi; CPU/GPU bilgisi ve başarı ölçümü eğitim aşamasında eklenecek.
 
 ## Bilinen sınırlamalar
 
-- Bu başlangıç sürümünün kapsamı proje iskeletidir; sınıflandırma sonuçları henüz üretilmez.
+- Bu aşamanın kapsamı proje iskeleti ve veri setidir; sınıflandırma sonuçları henüz üretilmez.
 - Arayüz Windows üzerinde çalışacaktır.
-- Alacakaranlık, yapay aydınlatma ve iç mekân görüntüleri gibi belirsiz örneklerin nasıl değerlendirileceği veri seti aşamasında tanımlanacaktır.
+- Veri seti küçüktür ve dış mekânlarla sınırlıdır. Alacakaranlık, iç mekân ve olağandışı pozlamalar için güvenilirlik henüz değerlendirilmemiştir.
 
 ## Öğrenci
 
