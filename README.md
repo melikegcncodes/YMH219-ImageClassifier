@@ -104,19 +104,40 @@ Gerçek uygulama çıktısı: **Gece**, güven **%67,6**.
 - İptal, Temizle ve fotoğraf değiştirme davranışları kod akışından incelendi. Bu kontrollerde canlı penceredeki tıklamalar ve uyarı pencereleri ayrıca gözlemlenmedi.
 - Yukarıdaki iki ekran görüntüsü, uygulamada alınmış gerçek gündüz/gece tahminlerini gösterir.
 
-## Release paketi hazırlama
+## Hazır Release paketi
 
-**Hazır bir Release paketi henüz paylaşılmadı.** Aşağıdaki adımlar yayınlama hazırlığı içindir.
+**v1.0.0**, 6 Aralık 2026'da yayımlandı. Windows x64 paketi yaklaşık **55 MB** boyutundadır; .NET 11 çalışma zamanını, ML.NET bağımlılıklarını, eğitilmiş modeli ve eğitim raporunu içerir.
 
-Önce depo kökündeki `.gitignore` dosyasına `Teslim/` satırı eklenmelidir. Windows PowerShell'de depo kökünde:
+- [Windows x64 ZIP paketini indir](https://github.com/melikegcncodes/YMH219-ImageClassifier/releases/download/v1.0.0/IsikAtolyesi-win-x64.zip)
+- [v1.0.0 sürüm sayfası](https://github.com/melikegcncodes/YMH219-ImageClassifier/releases/tag/v1.0.0)
+
+1. `IsikAtolyesi-win-x64.zip` dosyasının tamamını bir klasöre çıkartın.
+2. `Model` klasörünü uygulamanın yanında tutarak `ImageClassifier.exe` dosyasını açın.
+3. **Görüntü Seç** ile bir fotoğraf seçip **Tahmin Et** düğmesine basın.
+
+Hazır paketi çalıştırmak için ayrıca Visual Studio veya .NET kurulumu gerekmez. Paket bütünlüğü ve modelin x64 işleminde yüklenip tahmin vermesi kontrol edilmiştir.
+
+### Paketi yeniden oluşturma
+
+Windows PowerShell'de depo kökünde:
 
 ```powershell
 dotnet publish ImageClassifier/ImageClassifier.csproj -c Release -r win-x64 --self-contained true -o Teslim/win-x64
 ```
 
-`Teslim/win-x64` içindeki **tüm dosyaları ve Model klasörünü birlikte** dağıtın. Bu paket Windows x64 içindir ve .NET çalışma zamanını içerir. Windows ARM64 için aynı komutta `win-x64` yerine `win-arm64` kullanılabilir.
+İşlem başarıyla tamamlandıktan sonra ZIP oluşturmak için aşağıdaki komutu ayrı olarak çalıştırın:
 
-Yayınlama tamamlandığında çıktı klasörü ZIP yapılıp [GitHub Releases](https://github.com/melikegcncodes/YMH219-ImageClassifier/releases) üzerinden paylaşılabilir. `bin`, `obj` ve `.vs` klasörleri `.gitignore` ile dışarıda bırakılır; `Teslim/` satırı da paket oluşturmadan önce eklenmelidir. Eğitilmiş model ve rapor `ImageClassifier/Model` altında kaynaklarla birlikte saklanır.
+```powershell
+Compress-Archive -Path .\Teslim\win-x64\* -DestinationPath .\Teslim\IsikAtolyesi-win-x64.zip -Force
+```
+
+`Teslim/win-x64` içindeki **tüm dosyalar ve Model klasörü birlikte** dağıtılmalıdır. Windows ARM64 için yayınlama komutunda `win-x64` yerine `win-arm64` kullanılabilir.
+
+`Teslim/`, `bin/`, `obj/` ve `.vs/` klasörleri `.gitignore` ile kaynak kod deposunun dışında tutulur. Derlenmiş ZIP GitHub Releases üzerinden paylaşılır; eğitilmiş model ve rapor ayrıca `ImageClassifier/Model` altında kaynaklarla birlikte saklanır.
+
+## Farklı bilgisayarda çalıştırma
+
+**6 Aralık 2026'da** Windows x64 Release paketi farklı bir bilgisayara gönderildi. Öğrencinin bildirimine göre uygulamanın açılması ve görüntü sınıflandırması denendi; kontroller başarılı tamamlandı. Deneme yapılan bilgisayarın tam Windows sürümü bildirilmedi.
 
 ## Bilinen sınırlamalar
 
@@ -134,12 +155,12 @@ Yayınlama tamamlandığında çıktı klasörü ZIP yapılıp [GitHub Releases]
 - [x] Geçersiz dosya/model ve eğitim verisi hataları için kontroller eklendi.
 - [x] En az iki gerçek uygulama ekran görüntüsü README'ye bağlandı.
 - [x] Kaynak kod, model ve geliştirme aşamalarını gösteren commit geçmişi mevcut.
-- [ ] Ekran görüntüleri ve bu README commitlenip GitHub'a gönderildi.
-- [ ] Derlenmiş Release ZIP'i hazırlanıp paylaşıldı.
-- [ ] Bu ImageClassifier projesi farklı bir bilgisayarda açılıp çalıştırıldı.
+- [x] İki ekran görüntüsü ve proje açıklaması GitHub deposuna eklendi.
+- [x] Derlenmiş Release ZIP'i hazırlanıp v1.0.0 sürümünde paylaşıldı.
+- [x] Bu ImageClassifier projesi farklı bir bilgisayarda açılıp çalıştırıldı.
 - [ ] Bu ödevin GitHub profil bağlantısı Google Classroom'a eklendi ve teslim tamamlandı.
 
-Farklı bilgisayar denemesi ve Classroom teslimi bu proje için henüz doğrulanmadı. Önceki ödevlerin denemeleri bu proje için yapılmış sayılmaz. Deneme tamamlandığında Windows sürümü, paket mimarisi, tarih ve tahminin çalışıp çalışmadığı buraya kaydedilmelidir.
+Google Classroom teslimi henüz doğrulanmadı; ilgili kutu teslim tamamlandıktan sonra işaretlenmelidir.
 
 ## Öğrenci
 
