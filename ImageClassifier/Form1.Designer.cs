@@ -112,8 +112,8 @@ partial class Form1
         //
         // lblTahmin
         //
-        lblTahmin.AutoSize = false;
-        lblTahmin.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
+        lblTahmin.AutoSize = true;
+        lblTahmin.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
         lblTahmin.Location = new Point(650, 355);
         lblTahmin.Name = "lblTahmin";
         lblTahmin.Size = new Size(270, 55);
