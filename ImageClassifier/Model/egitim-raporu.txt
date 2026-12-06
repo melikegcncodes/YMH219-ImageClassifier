@@ -1,0 +1,35 @@
+﻿Melike’nin Işık Atölyesi — ML.NET eğitim raporu
+Oluşturulma (UTC): 2026-12-06T17:19:21.2791527+00:00
+Algoritma: SDCA lojistik regresyon; 23 renk/aydınlık özelliği
+Paket: Microsoft.ML 6.0.0; CPU; GPU kullanılmadı
+Ortam: Microsoft Windows 10.0.26300; Arm64; .NET 11.0.0
+Eğitim: 40 (Gündüz: 20, Gece: 20)
+Test: 20 (Gündüz: 10, Gece: 10)
+Doğruluk: %95,0
+F1: 0,952
+ROC-AUC: 1,000
+Pozitif etiket: Gündüz; Test verisi Fit işlemine verilmedi.
+Küçük test kümesinin sonucu genel başarı garantisi değildir.
+Güven, seçilen sınıfın model olasılığıdır; kesinlik garantisi değildir.
+
+TEST AYRINTILARI: dosya | gerçek | tahmin | güven
+Test\Gunduz\gunduz_test_01.jpg | Gündüz | Gündüz | %91,3
+Test\Gunduz\gunduz_test_02.jpg | Gündüz | Gündüz | %83,3
+Test\Gunduz\gunduz_test_03.jpg | Gündüz | Gündüz | %92,6
+Test\Gunduz\gunduz_test_04.jpg | Gündüz | Gündüz | %77,4
+Test\Gunduz\gunduz_test_05.jpg | Gündüz | Gündüz | %81,5
+Test\Gunduz\gunduz_test_06.jpg | Gündüz | Gündüz | %94,8
+Test\Gunduz\gunduz_test_07.jpg | Gündüz | Gündüz | %85,8
+Test\Gunduz\gunduz_test_08.jpg | Gündüz | Gündüz | %96,4
+Test\Gunduz\gunduz_test_09.jpg | Gündüz | Gündüz | %91,6
+Test\Gunduz\gunduz_test_10.jpg | Gündüz | Gündüz | %97,0
+Test\Gece\gece_test_01.jpg | Gece | Gece | %67,6
+Test\Gece\gece_test_02.jpg | Gece | Gece | %88,2
+Test\Gece\gece_test_03.jpg | Gece | Gece | %88,0
+Test\Gece\gece_test_04.jpg | Gece | Gündüz | %62,9
+Test\Gece\gece_test_05.jpg | Gece | Gece | %88,7
+Test\Gece\gece_test_06.jpg | Gece | Gece | %96,5
+Test\Gece\gece_test_07.jpg | Gece | Gece | %91,5
+Test\Gece\gece_test_08.jpg | Gece | Gece | %80,2
+Test\Gece\gece_test_09.jpg | Gece | Gece | %95,5
+Test\Gece\gece_test_10.jpg | Gece | Gece | %96,3
